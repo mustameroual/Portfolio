@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Github, BookOpen, CloudSun, UtensilsCrossed, School } from "lucide-react";
+import { ExternalLink, Github, BookOpen, CloudSun, UtensilsCrossed, School, ImageIcon } from "lucide-react";
 
 const projects = [
   {
@@ -60,9 +60,13 @@ const ProjectsSection = () => {
                 transition={{ delay: i * 0.1 }}
                 className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/40 transition-all"
               >
-                {/* Card header with gradient */}
-                <div className={`bg-gradient-to-br ${project.gradient} p-8 flex items-center justify-center`}>
-                  <Icon size={48} className="text-foreground/60 group-hover:text-foreground transition-colors" />
+                {/* Image placeholder */}
+                <div className={`relative bg-gradient-to-br ${project.gradient} h-[200px] flex flex-col items-center justify-center gap-3 border-b border-border`}>
+                  <Icon size={40} className="text-muted-foreground/60" />
+                  <div className="flex items-center gap-2 text-muted-foreground/50">
+                    <ImageIcon size={14} />
+                    <span className="font-mono text-xs">Screenshot coming soon</span>
+                  </div>
                 </div>
 
                 <div className="p-6">

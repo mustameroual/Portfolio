@@ -1,16 +1,16 @@
 import { motion } from "framer-motion";
 
 const techs = [
-  { name: "HTML5", color: "#E34F26" },
-  { name: "CSS3", color: "#1572B6" },
-  { name: "JavaScript", color: "#F7DF1E" },
-  { name: "React", color: "#61DAFB" },
-  { name: "Python", color: "#3776AB" },
-  { name: "PHP", color: "#777BB4" },
-  { name: "MySQL", color: "#4479A1" },
-  { name: "MongoDB", color: "#47A248" },
-  { name: "Laravel", color: "#FF2D20" },
-  { name: "Node.js", color: "#339933" },
+  { name: "HTML5", slug: "html5", color: "E34F26" },
+  { name: "CSS3", slug: "css3", color: "1572B6" },
+  { name: "JavaScript", slug: "javascript", color: "F7DF1E" },
+  { name: "React", slug: "react", color: "61DAFB" },
+  { name: "Python", slug: "python", color: "3776AB" },
+  { name: "PHP", slug: "php", color: "777BB4" },
+  { name: "MySQL", slug: "mysql", color: "4479A1" },
+  { name: "MongoDB", slug: "mongodb", color: "47A248" },
+  { name: "Laravel", slug: "laravel", color: "FF2D20" },
+  { name: "Node.js", slug: "nodedotjs", color: "339933" },
 ];
 
 const TechStack = () => {
@@ -39,9 +39,11 @@ const TechStack = () => {
                 key={i}
                 className="flex items-center gap-3 bg-card border border-border rounded-xl px-6 py-4 min-w-[180px] hover:border-primary/50 transition-colors"
               >
-                <div
-                  className="w-3 h-3 rounded-full shrink-0"
-                  style={{ backgroundColor: tech.color }}
+                <img
+                  src={`https://cdn.simpleicons.org/${tech.slug}/${tech.color}`}
+                  alt={tech.name}
+                  className="w-8 h-8 shrink-0"
+                  loading="lazy"
                 />
                 <span className="font-mono text-sm font-medium text-foreground">
                   {tech.name}
@@ -60,11 +62,13 @@ const TechStack = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
-              className="group flex flex-col items-center gap-3 bg-card border border-border rounded-xl p-6 hover:border-primary/50 hover:glow-primary transition-all cursor-default"
+              className="group flex flex-col items-center gap-3 bg-card border border-border rounded-xl p-6 hover:border-primary/50 transition-all cursor-default"
             >
-              <div
-                className="w-4 h-4 rounded-full group-hover:scale-125 transition-transform"
-                style={{ backgroundColor: tech.color }}
+              <img
+                src={`https://cdn.simpleicons.org/${tech.slug}/${tech.color}`}
+                alt={tech.name}
+                className="w-10 h-10 group-hover:scale-125 transition-transform"
+                loading="lazy"
               />
               <span className="font-mono text-xs text-muted-foreground group-hover:text-foreground transition-colors">
                 {tech.name}
