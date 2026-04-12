@@ -5,12 +5,20 @@ const techs = [
   { name: "CSS3", slug: "css3", color: "1572B6" },
   { name: "JavaScript", slug: "javascript", color: "F7DF1E" },
   { name: "React", slug: "react", color: "61DAFB" },
+  { name: "Java", slug: "openjdk", color: "ED8B00" },
   { name: "Python", slug: "python", color: "3776AB" },
   { name: "PHP", slug: "php", color: "777BB4" },
   { name: "MySQL", slug: "mysql", color: "4479A1" },
   { name: "MongoDB", slug: "mongodb", color: "47A248" },
   { name: "Laravel", slug: "laravel", color: "FF2D20" },
   { name: "Node.js", slug: "nodedotjs", color: "339933" },
+  { name: "WordPress", slug: "wordpress", color: "21759B" },
+  { name: "GitHub", slug: "github", color: "F8FAFC" },
+  { name: "GitLab", slug: "gitlab", color: "FC6D26" },
+  { name: "Docker", slug: "docker", color: "2496ED" },
+  { name: "ArgoCD", slug: "argo", color: "EF7B4D" },
+  { name: "N8N", slug: "n8n", color: "EA4B71" },
+  { name: "Claude", slug: "anthropic", color: "D4A574" },
 ];
 
 const TechStack = () => {

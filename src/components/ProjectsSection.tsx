@@ -18,8 +18,8 @@ const projects = [
   },
   {
     title: "Food Blog",
-    desc: "Content management platform with a responsive UI, recipe categorization, search functionality, and social sharing.",
-    tags: ["PHP", "MySQL", "JavaScript", "Responsive"],
+    desc: "A WordPress-powered food blog with a responsive UI, recipe categorization, search functionality, and social sharing.",
+    tags: ["WordPress", "PHP", "MySQL", "Responsive"],
     icon: UtensilsCrossed,
     gradient: "from-secondary/20 to-secondary/5",
   },
