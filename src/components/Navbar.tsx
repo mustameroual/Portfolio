@@ -30,10 +30,10 @@ const Navbar = () => {
     >
       <nav className="container mx-auto flex items-center justify-between py-4 px-4">
         <a href="#" className="font-mono text-lg font-bold text-primary">
-          &lt;Dev /&gt;
+          &lt;MRL/&gt;
         </a>
 
-        {/* Desktop */}
+
         <ul className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <li key={link.href}>
@@ -55,7 +55,7 @@ const Navbar = () => {
           </li>
         </ul>
 
-        {/* Mobile toggle */}
+        
         <button
           className="md:hidden text-foreground"
           onClick={() => setMobileOpen(!mobileOpen)}
@@ -64,7 +64,7 @@ const Navbar = () => {
         </button>
       </nav>
 
-      {/* Mobile menu */}
+      
       {mobileOpen && (
         <motion.div
           initial={{ opacity: 0, y: -10 }}

@@ -1,13 +1,39 @@
 import { motion } from "framer-motion";
-import { Mail, Github, Linkedin, Send } from "lucide-react";
+import { Mail, Github, Linkedin, Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
+
+const EMAILJS_SERVICE_ID = "service_wf11gyi";
+const EMAILJS_TEMPLATE_ID = "template_ii0o60c";
+const EMAILJS_PUBLIC_KEY = "dweI1pebaGsc9xY-O";
+
+type Status = "idle" | "loading" | "success" | "error";
 
 const ContactSection = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState<Status>("idle");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // placeholder
+    if (!form.name || !form.email || !form.message) return;
+
+    setStatus("loading");
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: form.name,
+          from_email: form.email,
+          message: form.message,
+        },
+        EMAILJS_PUBLIC_KEY
+      );
+      setStatus("success");
+      setForm({ name: "", email: "", message: "" });
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -65,12 +91,34 @@ const ContactSection = () => {
                 placeholder="Tell me about your project..."
               />
             </div>
+            {status === "success" && (
+              <div className="flex items-center gap-2 text-green-500 text-sm font-mono">
+                <CheckCircle size={16} />
+                Message sent successfully!
+              </div>
+            )}
+            {status === "error" && (
+              <div className="flex items-center gap-2 text-red-500 text-sm font-mono">
+                <AlertCircle size={16} />
+                Something went wrong. Please try again.
+              </div>
+            )}
             <button
               type="submit"
-              className="w-full bg-primary text-primary-foreground py-3 rounded-lg font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity glow-primary"
+              disabled={status === "loading"}
+              className="w-full bg-primary text-primary-foreground py-3 rounded-lg font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity glow-primary disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              <Send size={16} />
-              Send Message
+              {status === "loading" ? (
+                <>
+                  <Loader2 size={16} className="animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <Send size={16} />
+                  Send Message
+                </>
+              )}
             </button>
           </motion.form>
 
@@ -87,7 +135,7 @@ const ContactSection = () => {
               </div>
               <div>
                 <p className="text-sm text-muted-foreground font-mono">Email</p>
-                <p className="text-foreground font-medium">hello@developer.com</p>
+                <p className="text-foreground font-medium">meroualemustapha@gmail.com</p>
               </div>
             </div>
 
@@ -117,7 +165,7 @@ const ContactSection = () => {
               </div>
               <div>
                 <p className="text-sm text-muted-foreground font-mono">LinkedIn</p>
-                <p className="text-foreground font-medium">linkedin.com/in/developer</p>
+                <p className="text-foreground font-medium">linkedin.com/in/mustapha-meroual/</p>
               </div>
             </a>
           </motion.div>

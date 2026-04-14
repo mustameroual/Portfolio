@@ -29,9 +29,9 @@ const HeroSection = () => {
           </h1>
 
           <p className="max-w-2xl mx-auto text-lg text-muted-foreground mb-10 leading-relaxed">
-            2 years of experience building scalable web applications with{" "}
+            One year of experience building scalable web applications with{" "}
             <span className="text-primary font-medium">React</span>,{" "}
-            <span className="text-secondary font-medium">Laravel</span>, and{" "}
+            <span className="text-secondary font-medium">Php</span>, and{" "}
             <span className="text-accent font-medium">Node.js</span>.
           </p>
 

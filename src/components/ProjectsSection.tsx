@@ -1,34 +1,39 @@
+import libraryImg from "../assets/images/library.png";
+import weatherImg from "../assets/images/weather.jpeg";
+import foodImg from "../assets/images/food.png";
+import centerImg from "../assets/images/center.png";
+
 import { motion } from "framer-motion";
 import { ExternalLink, Github, BookOpen, CloudSun, UtensilsCrossed, School, ImageIcon } from "lucide-react";
 
 const projects = [
   {
     title: "Library Management System",
-    desc: "Full-stack CRUD application for managing books, members, and borrowing records with role-based access control.",
-    tags: ["Laravel", "MySQL", "React", "REST API"],
+    desc: "Full-stack CRUD application...",
+    tags: ["React", "MySQL", "Php", "REST API"],
     icon: BookOpen,
-    gradient: "from-primary/20 to-primary/5",
+    image: libraryImg,
   },
   {
     title: "Weather App",
-    desc: "Real-time weather dashboard with API integration, location search, forecasts, and beautiful data visualizations.",
+    desc: "Real-time weather dashboard...",
     tags: ["React", "OpenWeather API", "CSS3"],
     icon: CloudSun,
-    gradient: "from-accent/20 to-accent/5",
+    image: weatherImg,
   },
   {
     title: "Food Blog",
-    desc: "A WordPress-powered food blog with a responsive UI, recipe categorization, search functionality, and social sharing.",
-    tags: ["WordPress", "PHP", "MySQL", "Responsive"],
+    desc: "A WordPress-powered food blog...",
+    tags: ["WordPress", "MySQL", "Responsive-Design"],
     icon: UtensilsCrossed,
-    gradient: "from-secondary/20 to-secondary/5",
+    image: foodImg,
   },
   {
     title: "Center Formation Platform",
-    desc: "Management system for educational centers handling courses, students, instructors, scheduling, and enrollment.",
-    tags: ["Laravel", "Node.js", "MongoDB", "Dashboard"],
+    desc: "Management system...",
+    tags: ["React", "Node.js", "MySQL", "Modern-Dashboard"],
     icon: School,
-    gradient: "from-primary/20 to-secondary/5",
+    image: centerImg,
   },
 ];
 
@@ -60,13 +65,12 @@ const ProjectsSection = () => {
                 transition={{ delay: i * 0.1 }}
                 className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/40 transition-all"
               >
-                {/* Image placeholder */}
-                <div className={`relative bg-gradient-to-br ${project.gradient} h-[200px] flex flex-col items-center justify-center gap-3 border-b border-border`}>
-                  <Icon size={40} className="text-muted-foreground/60" />
-                  <div className="flex items-center gap-2 text-muted-foreground/50">
-                    <ImageIcon size={14} />
-                    <span className="font-mono text-xs">Screenshot coming soon</span>
-                  </div>
+                <div className="h-[200px] overflow-hidden border-b border-border">
+                  <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                   />
                 </div>
 
                 <div className="p-6">

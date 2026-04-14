@@ -11,7 +11,7 @@ const items = [
   },
   {
     icon: Briefcase,
-    title: "2 Years Professional Experience",
+    title: "One Year Professional Experience",
     subtitle: "Full-Stack Development",
     desc: "Building production-grade applications with modern frameworks and best practices.",
     accent: "secondary" as const,
